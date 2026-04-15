@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Advanced Todo Card - HNG Frontend Stage 1a">
+    <title>Advanced Todo Card | HNG Stage 1a</title>
+    
+    <!-- Font Awesome 6 (Free CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main>
+        <!-- Todo Card - All Stage 0 testids preserved + new Stage 1a features -->
+        <article class="todo-card" data-testid="test-todo-card" role="region" aria-labelledby="todo-title">
+            
+            <!-- Priority Indicator (NEW - Stage 1a) -->
+            <div class="priority-indicator" data-testid="test-todo-priority-indicator" aria-label="Priority indicator"></div>
+
+            <!-- Main Card Content (View Mode) -->
+            <div class="card-view-mode" id="view-mode">
+                <!-- Priority Badge - Top Right -->
+                <div class="priority-container">
+                    <span class="priority-badge priority-high" data-testid="test-todo-priority" role="img" aria-label="Priority: High">
+                        <i class="fas fa-flag" aria-hidden="true"></i>
+                        <span>High</span>
+                    </span>
+                </div>
+
+                <div class="card-content">
+                    <!-- Header: Title + Status Control -->
+                    <div class="card-header">
+                        <div class="title-wrapper">
+                            <h2 id="todo-title" class="todo-title" data-testid="test-todo-title">
+                                Complete HNG Stage 1a Frontend Task
+                            </h2>
+                            <!-- Status Control - Dropdown (NEW - Stage 1a) -->
+                            <div class="status-control-wrapper">
+                                <label for="status-control" class="sr-only">Task status</label>
+                                <select id="status-control" class="status-control" data-testid="test-todo-status-control" aria-label="Change task status">
+                                    <option value="Pending">⏳ Pending</option>
+                                    <option value="In Progress">🔄 In Progress</option>
+                                    <option value="Done">✅ Done</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Description with Expand/Collapse (NEW - Stage 1a) -->
+                    <div class="description-wrapper">
+                        <div class="description-header">
+                            <i class="fas fa-align-left" aria-hidden="true"></i>
+                            <span>Description</span>
+                        </div>
+                        <div class="collapsible-container" id="collapsible-section" data-testid="test-todo-collapsible-section">
+                            <p id="todo-description" class="todo-description" data-testid="test-todo-description">
+                                Build a fully accessible, production-ready advanced todo card component with editing capabilities, status transitions, priority changes, expand/collapse behavior, dynamic time handling with granular updates (minutes, hours, days), and complete keyboard navigation support. This description is intentionally long to demonstrate the expand/collapse functionality that triggers when content exceeds a certain length.
+                            </p>
+                        </div>
+                        <button class="expand-toggle" id="expand-toggle" data-testid="test-todo-expand-toggle" aria-expanded="false" aria-controls="collapsible-section">
+                            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                            <span>Show more</span>
+                        </button>
+                    </div>
+
+                    <!-- Metadata Grid -->
+                    <div class="metadata-grid">
+                        <!-- Due Date -->
+                        <div class="meta-row">
+                            <div class="meta-icon">
+                                <i class="far fa-calendar-alt" aria-hidden="true"></i>
+                            </div>
+                            <div class="meta-label">Due Date:</div>
+                            <time class="meta-value" id="due-date-display" datetime="2026-03-01T18:00:00.000Z" data-testid="test-todo-due-date">
+                                March 1, 2026 at 18:00 UTC
+                            </time>
+                        </div>
+
+                        <!-- Time Remaining -->
+                        <div class="meta-row">
+                            <div class="meta-icon">
+                                <i class="far fa-hourglass-half" aria-hidden="true"></i>
+                            </div>
+                            <div class="meta-label">Time Remaining:</div>
+                            <div class="time-remaining-container">
+                                <span class="time-remaining" id="time-remaining" data-testid="test-todo-time-remaining" aria-live="polite">
+                                    -- calculating --
+                                </span>
+                                <!-- Overdue Indicator (NEW - Stage 1a) -->
+                                <span class="overdue-indicator hidden" id="overdue-indicator" data-testid="test-todo-overdue-indicator" aria-live="polite">
+                                    <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+                                    Overdue
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tags Section -->
+                    <div class="tags-section">
+                        <div class="tags-header">
+                            <i class="fas fa-tags" aria-hidden="true"></i>
+                            <span>Categories</span>
+                        </div>
+                        <ul class="tags-list" role="list" data-testid="test-todo-tags">
+                            <li role="listitem">
+                                <span class="tag tag-work" data-testid="test-todo-tag-work">
+                                    <i class="fas fa-briefcase" aria-hidden="true"></i>
+                                    Work
+                                </span>
+                            </li>
+                            <li role="listitem">
+                                <span class="tag tag-urgent" data-testid="test-todo-tag-urgent">
+                                    <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                                    Urgent
+                                </span>
+                            </li>
+                            <li role="listitem">
+                                <span class="tag tag-design">
+                                    <i class="fas fa-palette" aria-hidden="true"></i>
+                                    Design
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Completion Toggle -->
+                    <div class="completion-section">
+                        <label class="checkbox-label" for="complete-toggle">
+                            <input type="checkbox" id="complete-toggle" data-testid="test-todo-complete-toggle" aria-describedby="checkbox-description">
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-text" id="checkbox-description">Mark as complete</span>
+                        </label>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="btn btn-edit" id="edit-button" data-testid="test-todo-edit-button" aria-label="Edit this task">
+                            <i class="fas fa-pen" aria-hidden="true"></i>
+                            <span>Edit</span>
+                        </button>
+                        <button class="btn btn-delete" id="delete-button" data-testid="test-todo-delete-button" aria-label="Delete this task">
+                            <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                            <span>Delete</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Form Mode (NEW - Stage 1a) -->
+            <div class="card-edit-mode hidden" id="edit-mode" data-testid="test-todo-edit-form" role="dialog" aria-label="Edit task form">
+                <div class="card-content">
+                    <h3 class="edit-form-title">
+                        <i class="fas fa-pencil-alt" aria-hidden="true"></i>
+                        Edit Task
+                    </h3>
+                    
+                    <!-- Title Input -->
+                    <div class="form-group">
+                        <label for="edit-title" class="form-label">Task Title</label>
+                        <input type="text" id="edit-title" class="form-input" data-testid="test-todo-edit-title-input" required>
+                    </div>
+                    
+                    <!-- Description Textarea -->
+                    <div class="form-group">
+                        <label for="edit-description" class="form-label">Description</label>
+                        <textarea id="edit-description" class="form-textarea" rows="4" data-testid="test-todo-edit-description-input"></textarea>
+                    </div>
+                    
+                    <!-- Priority Select -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-priority" class="form-label">Priority</label>
+                            <select id="edit-priority" class="form-select" data-testid="test-todo-edit-priority-select">
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Due Date Input -->
+                        <div class="form-group">
+                            <label for="edit-due-date" class="form-label">Due Date & Time</label>
+                            <input type="datetime-local" id="edit-due-date" class="form-input" data-testid="test-todo-edit-due-date-input">
+                        </div>
+                    </div>
+                    
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button class="btn btn-save" id="save-button" data-testid="test-todo-save-button">
+                            <i class="fas fa-save" aria-hidden="true"></i>
+                            Save Changes
+                        </button>
+                        <button class="btn btn-cancel" id="cancel-button" data-testid="test-todo-cancel-button">
+                            <i class="fas fa-times" aria-hidden="true"></i>
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </article>
+        <footer>Designed by <a href="https://grace-muyiwa-portfolio.netlify.app">Gracogen_Dev</footer>
+    </main>
+
+    <!-- Hidden live region for screen reader announcements -->
+    <div class="sr-only" aria-live="polite" aria-atomic="true" id="live-region"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
